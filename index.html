@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>📚 Biblioteca Digital Escolar</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>📚 Biblioteca Digital Escolar</h1>
+    <div class="spacer"></div>
+    <button id="themeToggle" class="btn ghost" title="Alternar tema">🌙 Modo escuro</button>
+    <div id="userInfo" class="user-info"></div>
+    <button id="logoutBtn" class="btn ghost hidden">Sair</button>
+  </header>
+
+  <main>
+    <!-- ====== TELA DE AUTENTICAÇÃO ====== -->
+    <section id="authView" class="view">
+      <div class="auth-card">
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="loginTab">🔑 Entrar</button>
+          <button class="tab-btn" data-tab="registerTab">✨ Cadastrar</button>
+        </div>
+
+        <div id="loginTab" class="tab active">
+          <form id="loginForm" class="form-grid">
+            <label><span>E-mail</span><input type="email" id="loginEmail" required placeholder="seu@email.com" /></label>
+            <label><span>Senha</span><input type="password" id="loginPassword" required placeholder="••••••••" /></label>
+            <button type="submit" class="btn primary">
+              <span class="loading hidden"></span>
+              Entrar
+            </button>
+            <small class="muted">💡 Primeiro acesso? Use <strong>admin@escola.com</strong> / <strong>123456</strong> (Gestor).</small>
+          </form>
+        </div>
+
+        <div id="registerTab" class="tab">
+          <form id="registerForm" class="form-grid">
+            <label><span>Nome</span><input type="text" id="regName" required placeholder="Seu nome completo" /></label>
+            <label><span>E-mail</span><input type="email" id="regEmail" required placeholder="seu@email.com" /></label>
+            <label><span>Senha</span><input type="password" id="regPassword" minlength="6" required placeholder="mín. 6 caracteres" /></label>
+            <label><span>Tipo de usuário</span><select id="regRole"><option value="usuario">👤 Usuário</option></select></label>
+            <button type="submit" class="btn success">
+              <span class="loading hidden"></span>
+              Criar conta
+            </button>
+            <small class="muted">ℹ️ Se já existir um Gestor, novos cadastros serão do tipo <strong>Usuário</strong>.</small>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== TELA DO APLICATIVO ====== -->
+    <section id="appView" class="view hidden">
+      <div class="app-content">
+        <aside class="sidebar">
+          <button class="nav-btn active" data-target="dashboardView">📚 Acervo</button>
+          <button class="nav-btn" data-target="cadastroView">➕ Cadastrar Livro</button>
+          <button class="nav-btn" data-target="buscaView">🔍 Buscar e Ordenar</button>
+          <button class="nav-btn" data-target="emprestimoView">📤 Empréstimo</button>
+          <button class="nav-btn" data-target="devolucaoView">📥 Devolução</button>
+          <button class="nav-btn" data-target="relatoriosView">📊 Relatórios</button>
+          <button class="nav-btn" data-target="estoqueView">🗂️ Estoque</button>
+        </aside>
+
+        <section class="content">
+          <!-- Painéis sem 'hidden' para evitar branco -->
+          <div id="dashboardView" class="panel active">
+            <div class="panel-header">
+              <h2>📚 Acervo da Biblioteca</h2>
+              <input id="quickSearch" class="input" type="text" placeholder="🔍 Busca rápida por título/autor..." />
+            </div>
+            <div id="cardsGrid" class="grid"></div>
+          </div>
+
+          <div id="cadastroView" class="panel">
+            <div class="panel-header">
+              <h2>➕ Cadastrar Novo Livro</h2>
+            </div>
+            <form id="bookForm" class="form-grid">
+              <label><span>📖 Título</span><input id="bkTitle" required type="text" /></label>
+              <label><span>✍️ Autor</span><input id="bkAuthor" required type="text" /></label>
+              <label><span>📅 Ano</span><input id="bkYear" required type="number" min="1000" max="2100" /></label>
+              <label><span>🏷️ ISBN</span><input id="bkISBN" required type="text" /></label>
+              <label><span>📂 Categoria</span><input id="bkCategory" type="text" placeholder="Ex.: Romance, Técnico, Ficção..." /></label>
+              <label><span>📝 Resumo</span><textarea id="bkSummary" rows="3" placeholder="Breve resumo/sinopse do livro..."></textarea></label>
+              <label><span>🖼️ URL da Capa</span><input id="bkCover" type="url" placeholder="https://..." /></label>
+              <button type="submit" class="btn primary">
+                <span class="loading hidden"></span>
+                Adicionar Livro
+              </button>
+            </form>
+            <p class="muted">✅ Validações: campos obrigatórios e ISBN único no sistema.</p>
+          </div>
+
+          <div id="buscaView" class="panel">
+            <div class="panel-header">
+              <h2>🔍 Buscar e Ordenar Livros</h2>
+            </div>
+            <div class="row gap">
+              <input id="searchTerm" class="input" type="text" placeholder="Digite um título ou autor..." style="flex: 1;" />
+              <button id="btnSearch" class="btn">🔍 Buscar (Linear)</button>
+              <button id="btnSort" class="btn">📊 Ordenar por Título</button>
+            </div>
+            <div id="searchResults" class="list"></div>
+            <details class="algo-note">
+              <summary>🧮 Sobre os algoritmos utilizados</summary>
+              <p><strong>Busca Linear:</strong> Percorre a lista elemento por elemento comparando o termo de busca com título e autor.</p>
+              <p><strong>Insertion Sort:</strong> Constrói a lista ordenada inserindo cada item na posição correta.</p>
+            </details>
+          </div>
+
+          <div id="emprestimoView" class="panel">
+            <div class="panel-header">
+              <h2>📤 Registrar Empréstimo</h2>
+            </div>
+            <form id="loanForm" class="form-grid">
+              <label><span>📚 Livro disponível</span><select id="loanBookSelect"></select></label>
+              <label id="loanUserWrap"><span>👤 Em nome de</span><select id="loanUserSelect"></select><small class="muted">Gestor pode emprestar em nome de qualquer usuário; usuário comum empresta para si.</small></label>
+              <button type="submit" class="btn primary">
+                <span class="loading hidden"></span>
+                📤 Emprestar
+              </button>
+            </form>
+            <small class="muted">📅 Prazo: 15 dias • 🔁 Máx. 2 renovações • 🧾 Atraso: R$ 1,50/dia • ❌ Extravio: R$ 120,00.</small>
+          </div>
+
+          <div id="devolucaoView" class="panel">
+            <div class="panel-header">
+              <h2>📥 Devolução e Renovações</h2>
+            </div>
+            <div id="loanedList" class="list"></div>
+          </div>
+
+          <div id="relatoriosView" class="panel">
+            <div class="panel-header">
+              <h2>📊 Relatórios e Estatísticas</h2>
+            </div>
+            <div class="reports">
+              <div class="stat"><div class="stat-value" id="statTotal">0</div><div class="stat-label">📚 Total de livros</div></div>
+              <div class="stat"><div class="stat-value" id="statDisp">0</div><div class="stat-label">✅ Disponíveis</div></div>
+              <div class="stat"><div class="stat-value" id="statEmp">0</div><div class="stat-label">📤 Emprestados</div></div>
+              <div class="stat"><div class="stat-value" id="statExtr">0</div><div class="stat-label">❌ Extraviados</div></div>
+              <div class="stat"><div class="stat-value" id="statFees">0</div><div class="stat-label">🧾 Taxas pendentes</div></div>
+            </div>
+            <div class="row gap">
+              <button id="btnReportDisp" class="btn">✅ Listar Disponíveis</button>
+              <button id="btnReportEmp" class="btn">📤 Listar Emprestados</button>
+              <button id="btnReportExtr" class="btn">❌ Extravios</button>
+              <button id="btnReportFees" class="btn">🧾 Taxas</button>
+              <button id="btnDoc" class="btn ghost">📄 Documentação</button>
+              <button id="btnExport" class="btn success">💾 Exportar (.json)</button>
+              <button id="btnImport" class="btn">📁 Importar (.json)</button>
+              <input id="importFile" type="file" class="hidden" accept="application/json" />
+            </div>
+            <div id="reportArea" class="list"></div>
+          </div>
+
+          <div id="estoqueView" class="panel">
+            <div class="panel-header">
+              <h2>🗂️ Controle de Estoque</h2>
+              <input id="invSearch" class="input" type="text" placeholder="Filtrar por título/autor/ISBN..." />
+            </div>
+            <div id="inventoryList" class="list"></div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal de detalhes do livro -->
+  <div id="bookModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <button id="modalClose" class="btn ghost modal-close">✖</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Modal de edição (gestor) -->
+  <div id="editModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <button id="editClose" class="btn ghost modal-close">✖</button>
+      <div id="editBody">
+        <h3 style="margin-bottom:.5rem;">✏️ Editar livro</h3>
+        <form id="editForm" class="form-grid">
+          <label><span>📖 Título</span><input id="edTitle" type="text" required /></label>
+          <label><span>✍️ Autor</span><input id="edAuthor" type="text" required /></label>
+          <label><span>📅 Ano</span><input id="edYear" type="number" min="1000" max="2100" required /></label>
+          <label><span>🏷️ ISBN</span><input id="edISBN" type="text" required /></label>
+          <label><span>📂 Categoria</span><input id="edCategory" type="text" /></label>
+          <label><span>📝 Resumo</span><textarea id="edSummary" rows="3"></textarea></label>
+          <label><span>🖼️ URL da Capa</span><input id="edCover" type="url" /></label>
+          <label><span>Status</span>
+            <select id="edStatus">
+              <option value="disponivel">Disponível</option>
+              <option value="extraviado">Extraviado</option>
+            </select>
+            <small class="muted">Use “Disponível” para reativar um livro extraviado.</small>
+          </label>
+          <button type="submit" class="btn primary">💾 Salvar alterações</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <footer class="app-footer">
+    <small>🎓 Sistema de Biblioteca Escolar • HTML, CSS e JavaScript • <code>localStorage</code></small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

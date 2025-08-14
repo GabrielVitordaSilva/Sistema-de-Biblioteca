@@ -1,0 +1,169 @@
+{
+  "users": [
+    {
+      "id": "fp4xufacn04me968pyd",
+      "name": "Administrador",
+      "email": "admin@escola.com",
+      "password": "123456",
+      "role": "gestor"
+    },
+    {
+      "id": "ohy8cb2lrrome969ddb",
+      "name": "iago",
+      "email": "iago@gmail.com",
+      "password": "123456",
+      "role": "usuario"
+    },
+    {
+      "id": "ticm54cbieme969uj7",
+      "name": "gabriel",
+      "email": "gabriel@gmail.com",
+      "password": "123456",
+      "role": "usuario"
+    },
+    {
+      "id": "2gkam6cwztpme96upzi",
+      "name": "gustavo",
+      "email": "gustavo@gmail.com",
+      "password": "123456",
+      "role": "usuario"
+    }
+  ],
+  "books": [
+    {
+      "id": "sthceimfzsme968pyd",
+      "title": "Dom Casmurro",
+      "author": "Machado de Assis",
+      "year": 1899,
+      "isbn": "978-85-359-0277-5",
+      "category": "Literatura",
+      "cover": "https://m.media-amazon.com/images/I/61Z2bMhGicL._SY425_.jpg",
+      "summary": "Em Dom Casmurro, o narrador Bento Santiago retoma a infância que passou na Rua de Matacavalos e conta a história do amor e das desventuras que viveu com Capitu, uma das personagens mais enigmáticas e intrigantes da literatura brasileira. Nas páginas deste romance, encontra-se a versão de um homem perturbado pelo ciúme, que revela aos poucos sua psicologia complexa e enreda o leitor em sua narrativa ambígua acerca do acontecimento ou não do adultério da mulher com olhos de ressaca, uma das maiores polêmicas da literatura brasileira.",
+      "status": "emprestado",
+      "borrowerId": "2gkam6cwztpme96upzi",
+      "loanDateISO": "2025-08-12T23:45:53.724Z",
+      "dueDateISO": "2025-08-27T23:45:53.724Z",
+      "renewals": 0
+    },
+    {
+      "id": "c3rydmo86b8me968pyd",
+      "title": "O Cortiço",
+      "author": "Aluísio Azevedo",
+      "year": 1890,
+      "isbn": "978-85-254-1234-5",
+      "category": "Naturalismo",
+      "cover": "https://m.media-amazon.com/images/I/61hI7QLrTkL._SY425_.jpg",
+      "summary": "Pobreza, corrupção, injustiça, traição são elementos integram O cortiço, principal obra do Naturalismo brasileiro. Nela, Aluísio Azevedo denuncia as mazelas sociais enfrentadas pelos moradores de um cortiço no Rio de Janeiro no século XIX. É um romance que convida a analisar por meio da observação crítica do cotidiano das personagens a animalização do ser humano, questão que se mostra, mais do que nunca, atual.",
+      "status": "disponivel",
+      "borrowerId": null,
+      "loanDateISO": null,
+      "dueDateISO": null,
+      "renewals": 0
+    },
+    {
+      "id": "4lschc9i5yme968pyd",
+      "title": "1984",
+      "author": "George Orwell",
+      "year": 1949,
+      "isbn": "978-0-452-28423-4",
+      "category": "Ficção Científica",
+      "cover": "https://m.media-amazon.com/images/I/51VXYaKO-sL._SY445_SX342_ControlCacheEqualizer_.jpg",
+      "summary": "Publicado em 1949, o texto de Orwell nasceu destinado à polêmica. Traduzido em mais de sessenta países, virou minissérie, filmes, quadrinhos, mangás e até uma ópera. Ganhou holofotes em 1999, quando uma produtora holandesa batizou seu reality show de Big Brother. 1984 foi responsável pela popularização de muitos termos e conceitos, como Grande Irmão, duplopensar, novidioma, buraco da memória e 2 2 5. O trabalho de Winston, o herói de 1984, é reescrever artigos de jornais do passado, de modo que o registro histórico sempre apoie a ideologia do Partido. Grande parte do Ministério também destrói os documentos que não foram revisados, dessa forma não há como provar que o governo esteja mentindo. Winston é um trabalhador diligente e habilidoso, mas odeia secretamente o Partido e sonha com a rebelião contra o Grande Irmão.",
+      "status": "disponivel",
+      "borrowerId": null,
+      "loanDateISO": null,
+      "dueDateISO": null,
+      "renewals": 0
+    },
+    {
+      "id": "gc4boio4ugjme96cbnz",
+      "title": "A Metamorfose: DIE VERWANDLUNG",
+      "author": "Franz Kafka",
+      "year": 2019,
+      "isbn": "978-8594318787",
+      "category": "Ficção",
+      "cover": "https://m.media-amazon.com/images/I/715JOcuqSSL._SY425_.jpg",
+      "summary": "O caixeiro-viajante Gregor acorda metamorfoseado em um enorme inseto e percebe que tudo mudou e não só em sua vida, mas no mundo. Ele, então, acompanha as reações de sua família ao perceberem o estranho ser em que ele se tornou. E, enquanto luta para se manter vivo, reflete sobre o comportamento de seus pais, de sua irmã e sobre a sua nova vida",
+      "status": "emprestado",
+      "borrowerId": "ticm54cbieme969uj7",
+      "loanDateISO": "2025-08-12T23:38:07.343Z",
+      "dueDateISO": "2025-08-27T23:38:07.343Z",
+      "renewals": 0
+    },
+    {
+      "id": "7f3x5erx8x6me96xuqv",
+      "title": "A revolução dos bichos: Um conto de fadas",
+      "author": "A revolução dos bichos: Um conto de fadas",
+      "year": 1202,
+      "isbn": "1111222222112",
+      "category": "Geral",
+      "cover": "https://m.media-amazon.com/images/I/91BsZhxCRjL._SY425_.jpg",
+      "summary": "Sem resumo informado.",
+      "status": "disponivel",
+      "borrowerId": null,
+      "loanDateISO": null,
+      "dueDateISO": null,
+      "renewals": 0
+    },
+    {
+      "id": "bqmwciqdfw8me97ql8a",
+      "title": "Aprendendo TypeScript: Melhore suas habilidades de desenvolvimento web usando JavaScript Type-Safe",
+      "author": "Josh Goldberg",
+      "year": 2022,
+      "isbn": "978-6586057997",
+      "category": "Técnico",
+      "cover": "https://m.media-amazon.com/images/I/81tK8zB3ZvL._SY385_.jpg",
+      "summary": "O TypeScript conquistou o universo JavaScript. Identificado em pesquisas com desenvolvedores como uma das linguagens de crescimento mais rápido e mais populares do mundo, o TypeScript é amplamente usado em empresas voltadas para o consumidor, assim como para outros tipos de negócios em todo o planeta e é frequentemente considerado responsável por ajudar no desenvolvimento de aplicações web em larga escala. No entanto, na verdade, o que é TypeScript? Como e por que ele funciona e como podemos usá-lo? Este livro prático levará programadores JavaScript iniciantes e avançados do nível de desconhecimento dos “tipos” ou “sistemas de tipos” ao domínio total dos aspectos básicos do TypeScript. Você aprenderá: • Os benefícios do TypeScript e as características gerais de seu sistema de tipos baseado no JavaScript “vanilla” (puro). • Como fornecer ao sistema de tipos do TypeScript anotações de tipo somente no desenvolvimento. • Como o TypeScript analisa e entende códigos para ajudar a aumentar os padrões de desenvolvimento existentes. • Como o TypeScript o ajudará a trabalhar com arrays, classes, funções, objetos e outras estruturas internas importantes do JavaScript. • Como usar eficientemente a grande quantidade de opções de configuração do TypeScript para personalizar o compilador TypeScript de acordo com suas equipes e projetos.",
+      "status": "disponivel",
+      "borrowerId": null,
+      "loanDateISO": null,
+      "dueDateISO": null,
+      "renewals": 0
+    },
+    {
+      "id": "uj0awaotezjme97sdf5",
+      "title": "React Fluente: Crie aplicações web rápidas, eficazes e intuitivas",
+      "author": "Tejas Kumar",
+      "year": 2024,
+      "isbn": "978-8575229095",
+      "category": "Técnico",
+      "cover": "https://m.media-amazon.com/images/I/61SFAgafydL._SY385_.jpg",
+      "summary": "Quando se trata de criar interfaces de usuário na web, o React permite aos desenvolvedores web fornecer uma experiência de desenvolvedor realmente excepcional por meio de abstrações declarativas. Este livro prático o ajudará a se aprofundar nos conceitos básicos dessa biblioteca JavaScript, incluindo a sintaxe JSX e padrões avançados, o virtual DOM, a reconciliação do React e técnicas de otimização avançadas. Tornando-se fluente no React, você aprenderá rapidamente a criar aplicações web melhores. O autor Tejas Kumar o ajudará a explorar os detalhes do React em linguagem simples, sem o típico jargão da engenharia de software, assim você entenderá com mais facilidade como essa biblioteca JavaScript funciona internamente. Entendendo como o React funciona, você ganhará habilidades que lhe permitirão escrever um código React intuitivo que englobe todas as nuances e camadas do React, possibilitando um novo nível de fluência. Com este livro, você poderá: • Entender como o React funciona em um nível mais profundo • Escrever aplicações React e otimizá-las ao mesmo tempo • Criar aplicações React resilientes que funcionem bem em escala arbitrária • Saber quando procurar mecanismos diferentes expostos pelo React, como os redutores versus o estado versus as refs",
+      "status": "disponivel",
+      "borrowerId": null,
+      "loanDateISO": null,
+      "dueDateISO": null,
+      "renewals": 0
+    }
+  ],
+  "fees": [
+    {
+      "id": "nwc3zjva0sme96jvs3",
+      "userId": "ticm54cbieme969uj7",
+      "bookId": "gc4boio4ugjme96cbnz",
+      "type": "extravio",
+      "amount": 120,
+      "description": "Extravio do livro",
+      "status": "pago",
+      "createdAt": "2025-08-12T23:36:03.747Z"
+    },
+    {
+      "id": "oszb7nhmqjome96ygyq",
+      "userId": "ohy8cb2lrrome969ddb",
+      "bookId": "4lschc9i5yme968pyd",
+      "type": "extravio",
+      "amount": 120,
+      "description": "Extravio do livro",
+      "status": "pago",
+      "createdAt": "2025-08-12T23:47:24.386Z"
+    }
+  ],
+  "exportedAt": "2025-08-13T00:11:40.412Z",
+  "cfg": {
+    "LOAN_DAYS": 15,
+    "RENEW_DAYS": 15,
+    "MAX_RENEWALS": 2,
+    "LATE_FEE_PER_DAY": 1.5,
+    "LOST_FEE": 120
+  }
+}
